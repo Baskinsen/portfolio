@@ -6,6 +6,7 @@ import { SiteNav } from '@/components/site-nav';
 import { HEADLINE, SITE } from '@/constants/site';
 import { DEFAULT_THEME, THEME_INIT_SCRIPT } from '@/constants/theme';
 import { shareImageFor } from '@/lib/demo-card';
+import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
@@ -20,7 +21,7 @@ const caveat = Caveat({ variable: '--font-caveat', subsets: ['latin'], weight: [
 
 export function generateMetadata(): Metadata {
   return {
-    metadataBase: new URL(SITE.url),
+    metadataBase: siteUrl(),
     title: { default: `${SITE.name} · ${SITE.title}`, template: `%s · ${SITE.name}` },
     description: HEADLINE,
     openGraph: {
