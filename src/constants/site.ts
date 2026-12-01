@@ -10,8 +10,8 @@ export const SITE = {
   timeZone: 'Africa/Lagos',
   url: 'https://ayooluwa.me',
   email: 'ayooluwababalola24@gmail.com',
-  /** PLACEHOLDER: Cal.com (or similar) booking link. */
-  bookingUrl: 'https://cal.com/',
+  /** Self-hosted booking page (github.com/Baskinsen/booking). */
+  bookingUrl: 'https://book.ayooluwa.me',
   cvPath: '/cv.pdf',
   copyrightYear: 2026,
 } as const;

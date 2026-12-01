@@ -73,6 +73,68 @@ export const PROJECTS: readonly Project[] = [
     next: ['Team workspaces', 'A Figma import for existing card designs'],
   },
   {
+    slug: 'tidyslot',
+    name: 'Tidyslot',
+    logo: '/logos/tidyslot.png',
+    kind: 'product',
+    oneLiner: 'Self-hosted booking for your own site: a React widget and route handlers on your Google Calendar.',
+    headline: 'An open-source Cal.com alternative that books straight onto your Google Calendar.',
+    platform: 'npm package, landing page and booking app',
+    year: '2026',
+    role: 'Solo: product, design, library, docs',
+    client: 'My own product (MIT)',
+    stack: ['TypeScript', 'React', 'Next.js', 'Google Calendar API', 'Upstash Redis', 'Zod', 'Tailwind CSS', 'Vitest', 'tsup'],
+    links: [
+      { label: 'Live demo', href: 'https://tidyslot.ayooluwa.me' },
+      { label: 'npm: tidyslot', href: 'https://www.npmjs.com/package/tidyslot' },
+      { label: 'Source', href: 'https://github.com/Baskinsen/tidyslot' },
+      { label: 'Book a call with me', href: 'https://book.ayooluwa.me' },
+    ],
+    showcase: {
+      frame: 'browser',
+      url: 'tidyslot.ayooluwa.me',
+      image: shot('/work/tidyslot/landing.png', 'Tidyslot landing page: booking for your own site, on your own calendar'),
+    },
+    sections: [
+      {
+        heading: 'Problem and constraints',
+        paragraphs: [
+          'I needed a “Book a call” button for this portfolio. Hosted schedulers work, but they send visitors to someone else’s page and brand, and I only needed one thing: show my free times and put the call on my calendar.',
+          'The constraints: visitors pick times in their own time zone, two people can never grab the same slot, there’s no database to run, and the widget can drop into any React site without its styles leaking out.',
+        ],
+      },
+      {
+        heading: 'What I built',
+        paragraphs: [
+          'tidyslot on npm: server handlers built on Web Request and Response (Next.js, Remix, Hono), and a BookingWidget for React 18 and 19. Free times come from Google Calendar free/busy; a booking creates the event with a Google Meet link, Google emails the invite, and the host gets a heads-up from their own Gmail.',
+          'Around it: an Add to calendar (.ics) link for Apple Calendar, a CLI that gets the Google refresh token in one step, a landing page with a sandboxed live demo, and book.ayooluwa.me, my own booking page, which installs the package from npm like anyone else would.',
+        ],
+      },
+    ],
+    decisions: [
+      {
+        decision: 'Your calendar is the database',
+        why: 'Every booking is a Google Calendar event, so there are no tables to migrate or back up, and cancelling in Google frees the time.',
+        tradeOff: 'It’s Google-only for now, and each request for free times calls Google.',
+      },
+      {
+        decision: 'Claim 5-minute blocks with Redis SET NX before booking',
+        why: 'Only one of two simultaneous requests can win a slot; the server then re-checks free/busy to catch anything booked elsewhere.',
+        tradeOff: 'It needs a small Redis (Upstash’s free tier is enough), with an in-memory store for local development.',
+      },
+      {
+        decision: 'Prefixed classes, no global reset, container queries',
+        why: 'The widget can’t restyle the page it sits on, fits whatever space it’s given and is rethemed with a handful of CSS variables.',
+        tradeOff: 'Sites bring the stylesheet as a separate import rather than inheriting their own styles.',
+      },
+    ],
+    screens: [
+      { caption: 'The live demo: the real widget and API on a pretend calendar', showcase: { frame: 'browser', url: 'tidyslot.ayooluwa.me/#demo', image: shot('/work/tidyslot/demo.png', 'Tidyslot demo widget with a month calendar and free times') } },
+      { caption: 'In use: my own booking page, installed from npm', showcase: { frame: 'browser', url: 'book.ayooluwa.me', image: shot('/work/tidyslot/booking.png', 'book.ayooluwa.me booking page built with Tidyslot') } },
+    ],
+    next: ['Outlook and CalDAV calendars', 'Reschedule and cancel links in the confirmation email'],
+  },
+  {
     slug: 'the-hamper-world',
     name: 'The Hamper World',
     logo: '/logos/hamper-world.png',

@@ -7,7 +7,8 @@ import { getFeaturedProject, getOtherProjects } from '@/lib/projects';
 export function SelectedWork() {
   const featured = getFeaturedProject();
   const others = getOtherProjects();
-  const web = others.filter((p) => p.kind !== 'mobile');
+  const products = others.filter((p) => p.kind === 'product');
+  const web = others.filter((p) => p.kind === 'web');
   const mobile = others.filter((p) => p.kind === 'mobile');
   return (
     <Container as="section" id="work" className="scroll-mt-20 pt-24">
@@ -15,6 +16,9 @@ export function SelectedWork() {
       <SectionTitle lead="Things I've" accent="shipped." />
       <div className="mt-10 flex flex-col gap-5">
         <WideProjectCard project={featured} label="Featured · my own product" cta="Read the build story" />
+        {products.map((project) => (
+          <WideProjectCard key={project.slug} project={project} label="Open source · on npm" cta="Read the build story" reverse />
+        ))}
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
           {web.map((project) => (
             <ProjectCard key={project.slug} project={project} />
