@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { ArrowUpRight, FileText, Mail } from 'lucide-react';
 import { BrandIcon } from '@/components/brand-icon';
 import { Container } from '@/components/container';
@@ -21,15 +22,20 @@ function Pill({ href, icon, children }: { readonly href: string; readonly icon: 
 
 /** Minimal intro in the style of victor.sanusi.dev: who you are, where you work, where to find you. */
 export function Hero() {
-  const [first, ...rest] = SITE.name.split(' ');
-  const initials = `${first?.[0] ?? ''}${rest.at(-1)?.[0] ?? ''}`;
 
   return (
     <Container as="section" className="pb-6 pt-14 md:pt-36">
       <div className="max-w-[680px] space-y-7">
         <div {...rise(0)} className="flex animate-rise items-center gap-3.5">
-          <span className="flex size-12 items-center justify-center rounded-full border border-line bg-raised font-mono text-sm font-medium text-accent">
-            {initials}
+          <span className="group/avatar flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-raised-2">
+            <Image
+              src="/memoji.png"
+              alt={`${SITE.name}'s Memoji`}
+              width={175}
+              height={175}
+              preload
+              className="size-12 translate-y-0.5 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/avatar:-rotate-6 group-hover/avatar:scale-110"
+            />
           </span>
           <div>
             <h1 className="text-[17px] font-medium text-fg">{SITE.name}</h1>
