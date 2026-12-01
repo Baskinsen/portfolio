@@ -1,6 +1,25 @@
+import type { ReactNode } from 'react';
+
 export type ProjectSlug = 'cardboard' | 'tidyslot' | 'the-hamper-world' | 'dexterpro-academy' | 'ofast';
 
-export type ProjectKind = 'web' | 'mobile' | 'product';
+export type ProjectKind = 'web' | 'mobile' | 'package';
+
+export interface ProjectGroup {
+  readonly kind: ProjectKind;
+  readonly id: string;
+  readonly label: string;
+  /** Eyebrow and call to action when a project in this group gets a full-width card. */
+  readonly cardLabel: string;
+  readonly cta: string;
+}
+
+/** One tab in the selected-work switcher; the panel is rendered on the server. */
+export interface ProjectTab {
+  readonly id: string;
+  readonly label: string;
+  readonly count: number;
+  readonly panel: ReactNode;
+}
 
 export interface ProjectImage {
   readonly src: string;
@@ -39,7 +58,8 @@ export interface Project {
   readonly slug: ProjectSlug;
   readonly name: string;
   readonly logo: string;
-  readonly kind: ProjectKind;
+  /** Every group the project shows under, e.g. a web app that also ships an npm package. */
+  readonly kinds: readonly ProjectKind[];
   readonly oneLiner: string;
   /** One-line result headline at the top of the case page. */
   readonly headline: string;

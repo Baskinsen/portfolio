@@ -1,34 +1,54 @@
 import { Container } from '@/components/container';
 import { Kicker, SectionTitle } from '@/components/kicker';
 import { ProjectCard, WideProjectCard } from '@/components/project-card';
+import { ProjectTabs } from '@/components/project-tabs';
 import { EDUCATION, EXPERIENCE, SERVICES, SITE, STACK } from '@/constants/site';
-import { getFeaturedProject, getOtherProjects } from '@/lib/projects';
+import { PROJECT_GROUPS } from '@/constants/projects';
+import { getProjectsByKind, isFeaturedProject } from '@/lib/projects';
+import type { Project, ProjectGroup, ProjectTab } from '@/types/project';
 
 export function SelectedWork() {
-  const featured = getFeaturedProject();
-  const others = getOtherProjects();
-  const products = others.filter((p) => p.kind === 'product');
-  const web = others.filter((p) => p.kind === 'web');
-  const mobile = others.filter((p) => p.kind === 'mobile');
+  const tabs: ProjectTab[] = PROJECT_GROUPS.flatMap((group) => {
+    const projects = getProjectsByKind(group.kind);
+    if (projects.length === 0) return [];
+    return [{ id: group.id, label: group.label, count: projects.length, panel: <ProjectGroupPanel group={group} projects={projects} /> }];
+  });
   return (
     <Container as="section" id="work" className="scroll-mt-20 pt-24">
       <Kicker>selected-work</Kicker>
       <SectionTitle lead="Things I've" accent="shipped." />
-      <div className="mt-10 flex flex-col gap-5">
-        <WideProjectCard project={featured} label="Featured · my own product" cta="Read the build story" />
-        {products.map((project) => (
-          <WideProjectCard key={project.slug} project={project} label="Open source · on npm" cta="Read the build story" reverse />
-        ))}
+      <ProjectTabs tabs={tabs} />
+    </Container>
+  );
+}
+
+interface ProjectGroupPanelProps {
+  readonly group: ProjectGroup;
+  readonly projects: readonly Project[];
+}
+
+/** One kind of work: the featured project full width, then a two-up grid. A lone card goes full width too. */
+function ProjectGroupPanel({ group, projects }: ProjectGroupPanelProps) {
+  const featured = projects.filter(isFeaturedProject);
+  const others = projects.filter((p) => !isFeaturedProject(p));
+  const wideOthers = others.length === 1 ? others : [];
+  const grid = others.length === 1 ? [] : others;
+  return (
+    <div className="flex flex-col gap-5">
+      {featured.map((project) => (
+        <WideProjectCard key={project.slug} project={project} label="Featured · my own product" cta="Read the build story" />
+      ))}
+      {wideOthers.map((project) => (
+        <WideProjectCard key={project.slug} project={project} label={group.cardLabel} cta={group.cta} reverse />
+      ))}
+      {grid.length > 0 ? (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
-          {web.map((project) => (
+          {grid.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
-        {mobile.map((project) => (
-          <WideProjectCard key={project.slug} project={project} label="Mobile · two apps" cta="Read the case study" reverse />
-        ))}
-      </div>
-    </Container>
+      ) : null}
+    </div>
   );
 }
 

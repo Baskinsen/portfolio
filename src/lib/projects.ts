@@ -1,5 +1,5 @@
 import { FEATURED_SLUG, PROJECTS } from '@/constants/projects';
-import type { Project, ProjectSlug } from '@/types/project';
+import type { Project, ProjectKind, ProjectSlug } from '@/types/project';
 
 export function isProjectSlug(value: string): value is ProjectSlug {
   return PROJECTS.some((project) => project.slug === value);
@@ -11,12 +11,14 @@ export function getProject(slug: ProjectSlug): Project {
   return project;
 }
 
-export function getFeaturedProject(): Project {
-  return getProject(FEATURED_SLUG);
+export function isFeaturedProject(project: Project): boolean {
+  return project.slug === FEATURED_SLUG;
 }
 
-export function getOtherProjects(): readonly Project[] {
-  return PROJECTS.filter((p) => p.slug !== FEATURED_SLUG);
+/** Projects of one kind, featured project first. */
+export function getProjectsByKind(kind: ProjectKind): readonly Project[] {
+  const matches = PROJECTS.filter((p) => p.kinds.includes(kind));
+  return [...matches.filter(isFeaturedProject), ...matches.filter((p) => !isFeaturedProject(p))];
 }
 
 /** The project after this one, wrapping round to the first. */

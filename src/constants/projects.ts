@@ -1,4 +1,4 @@
-import type { Project, ProjectImage, ProjectSlug } from '@/types/project';
+import type { Project, ProjectGroup, ProjectImage, ProjectSlug } from '@/types/project';
 
 // Draft case-study copy, written from the repos and live sites. TODO(owner): review wording,
 // roles and years.
@@ -15,7 +15,7 @@ export const PROJECTS: readonly Project[] = [
     slug: 'cardboard',
     name: 'Cardboard',
     logo: '/logos/cardboard.png',
-    kind: 'product',
+    kinds: ['web', 'package'],
     oneLiner: 'Design a social card once, then render any version of it as a PNG from a URL.',
     headline: 'A canvas editor and a signed render API that share one drawing engine.',
     platform: 'Web app, API and npm package',
@@ -76,7 +76,7 @@ export const PROJECTS: readonly Project[] = [
     slug: 'tidyslot',
     name: 'Tidyslot',
     logo: '/logos/tidyslot.png',
-    kind: 'product',
+    kinds: ['package'],
     oneLiner: 'Self-hosted booking for your own site: a React widget and route handlers on your Google Calendar.',
     headline: 'An open-source Cal.com alternative that books straight onto your Google Calendar.',
     platform: 'npm package, landing page and booking app',
@@ -138,7 +138,7 @@ export const PROJECTS: readonly Project[] = [
     slug: 'the-hamper-world',
     name: 'The Hamper World',
     logo: '/logos/hamper-world.png',
-    kind: 'web',
+    kinds: ['web'],
     oneLiner: 'A luxury gift-hamper catalogue for a Lagos business, edited by the owners and built around enquiries.',
     headline: 'A catalogue the owners run themselves, where every enquiry lands in their own Google Sheet.',
     platform: 'Website and CMS',
@@ -196,7 +196,7 @@ export const PROJECTS: readonly Project[] = [
     slug: 'dexterpro-academy',
     name: 'DexterPro Academy',
     logo: '/logos/dexterpro.png',
-    kind: 'web',
+    kinds: ['web'],
     oneLiner: 'A bootcamp site built pixel-for-pixel from Figma, scoring 92+ on every Lighthouse metric.',
     headline: 'A Figma design turned into a fast, animated site that ranks and signs up students.',
     platform: 'Website',
@@ -247,7 +247,7 @@ export const PROJECTS: readonly Project[] = [
     slug: 'ofast',
     name: 'Ofast Admin and Vendor',
     logo: '/logos/ofast-mark.png',
-    kind: 'mobile',
+    kinds: ['mobile'],
     oneLiner: 'Two multi-tenant React Native apps that run a delivery marketplace: one for the team, one for vendors.',
     headline: 'The admin and vendor apps behind a food, pharmacy and courier marketplace.',
     platform: 'iOS and Android',
@@ -320,3 +320,10 @@ export const PROJECTS: readonly Project[] = [
 ];
 
 export const FEATURED_SLUG: ProjectSlug = 'cardboard';
+
+/** Home-page groups, in display order. */
+export const PROJECT_GROUPS: readonly ProjectGroup[] = [
+  { kind: 'web', id: 'web', label: 'Web', cardLabel: 'Web', cta: 'Read the case study' },
+  { kind: 'mobile', id: 'mobile', label: 'Mobile', cardLabel: 'Mobile · two apps', cta: 'Read the case study' },
+  { kind: 'package', id: 'packages', label: 'Open-source packages', cardLabel: 'Open source · on npm', cta: 'Read the build story' },
+];
