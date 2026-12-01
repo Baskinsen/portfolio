@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteNav } from '@/components/site-nav';
 import { HEADLINE, SITE } from '@/constants/site';
 import { DEFAULT_THEME, THEME_INIT_SCRIPT } from '@/constants/theme';
-import { shareImageFor } from '@/lib/demo-card';
+import { pageMetadata } from '@/lib/metadata';
 import { siteUrl } from '@/lib/site-url';
 import './globals.css';
 
@@ -24,13 +24,9 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: siteUrl(),
     title: { default: `${SITE.name} · ${SITE.title}`, template: `%s · ${SITE.name}` },
-    description: HEADLINE,
-    openGraph: {
-      type: 'website',
-      siteName: SITE.name,
-      images: [{ url: shareImageFor(HEADLINE), width: 1200, height: 630 }],
-    },
-    twitter: { card: 'summary_large_image' },
+    authors: [{ name: SITE.name, url: SITE.url }],
+    creator: SITE.name,
+    ...pageMetadata({ description: HEADLINE, path: '/', image: { src: '/og.png' } }),
   };
 }
 

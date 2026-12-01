@@ -39,3 +39,16 @@ export interface TabItem {
 export type DemoCardResponse =
   | { readonly ok: true; readonly url: string }
   | { readonly ok: false; readonly error: 'not-configured' | 'rate-limited' | 'invalid' };
+
+/** A share image: either a generated card with this text, or a static file under `public/`. */
+export type ShareImage = { readonly cardTitle: string } | { readonly src: string };
+
+export interface PageMetaInput {
+  /** Page title; omit on the home page to use the layout's default title. */
+  readonly title?: string;
+  readonly description: string;
+  /** Path from the site root, e.g. `/work/cardboard`. */
+  readonly path: string;
+  readonly image: ShareImage;
+  readonly type?: 'website' | 'article';
+}

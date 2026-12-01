@@ -10,7 +10,7 @@ import { Showcase } from '@/components/frames';
 import { WorkWithMe } from '@/components/home-sections';
 import { StackTags } from '@/components/pills';
 import { PROJECTS } from '@/constants/projects';
-import { shareImageFor } from '@/lib/demo-card';
+import { pageMetadata } from '@/lib/metadata';
 import { getNextProject, getProject, isProjectSlug } from '@/lib/projects';
 import type { Project } from '@/types/project';
 
@@ -26,11 +26,13 @@ async function loadProject(params: PageProps<'/work/[slug]'>['params']): Promise
 
 export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): Promise<Metadata> {
   const project = await loadProject(params);
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.oneLiner,
-    openGraph: { images: [{ url: shareImageFor(project.name), width: 1200, height: 630 }] },
-  };
+    path: `/work/${project.slug}`,
+    image: { cardTitle: project.name },
+    type: 'article',
+  });
 }
 
 function MetaTable({ project }: { readonly project: Project }) {
