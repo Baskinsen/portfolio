@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Caveat, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { MobileTabBar } from '@/components/mobile-tab-bar';
+import { SecretShortcut } from '@/components/secret-shortcut';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteNav } from '@/components/site-nav';
 import { HEADLINE, SITE } from '@/constants/site';
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </main>
         <SiteFooter />
         <MobileTabBar />
+        <SecretShortcut />
       </body>
     </html>
   );

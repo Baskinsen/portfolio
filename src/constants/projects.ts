@@ -31,7 +31,7 @@ export const PROJECTS: readonly Project[] = [
     showcase: {
       frame: 'browser',
       url: 'cardboard.ayooluwa.me',
-      image: shot('/work/cardboard/landing.png', 'Cardboard landing page with the live card demo'),
+      image: shot('/work/cardboard/landing.png', 'Cardboard landing page with the card canvas hero'),
     },
     sections: [
       {
@@ -68,7 +68,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     screens: [
       { caption: 'The editor: layers, fields and live preview', showcase: { frame: 'browser', url: 'cardboard.ayooluwa.me/editor', image: shot('/work/cardboard/editor.png', 'Cardboard editor with a card open') } },
-      { caption: 'Starter templates and the dashboard', showcase: { frame: 'browser', url: 'cardboard.ayooluwa.me/dashboard', image: shot('/work/cardboard/templates.png', 'Cardboard templates dashboard') } },
+      { caption: 'Starter templates', showcase: { frame: 'browser', url: 'cardboard.ayooluwa.me/templates', image: shot('/work/cardboard/templates.png', 'Cardboard templates page') } },
     ],
     next: ['Team workspaces', 'A Figma import for existing card designs'],
   },

@@ -13,6 +13,7 @@
   --accent: oklch(0.72 0.17 292);
   --accent-ink: #120c22;
   --live: #4ade80;
+  --danger: #f87171;
   --shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8);
   color-scheme: dark;
 }
@@ -29,6 +30,7 @@
   --accent: oklch(0.55 0.2 292);
   --accent-ink: #ffffff;
   --live: #16a34a;
+  --danger: #dc2626;
   --shadow: 0 30px 70px -35px rgb(40 30 80 / 0.35);
   color-scheme: light;
 }
@@ -43,6 +45,7 @@
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
+  --color-danger: var(--danger);
   --color-accent-ink: var(--accent-ink);
   --color-live: var(--live);
   --shadow-float: var(--shadow);
@@ -90,6 +93,11 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* The game canvas takes focus so keys reach it; its frame already shows it's active. */
+canvas:focus-visible {
+  outline: none;
 }
 
 .dot-grid {
