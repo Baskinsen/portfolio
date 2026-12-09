@@ -27,19 +27,16 @@ interface ProjectGroupPanelProps {
   readonly projects: readonly Project[];
 }
 
-/** One kind of work: the featured project full width, then a two-up grid. A lone card goes full width too. */
+/** One kind of work: the featured project full width, then a two-up grid. A card left over in the grid goes full width too. */
 function ProjectGroupPanel({ group, projects }: ProjectGroupPanelProps) {
   const featured = projects.filter(isFeaturedProject);
   const others = projects.filter((p) => !isFeaturedProject(p));
-  const wideOthers = others.length === 1 ? others : [];
-  const grid = others.length === 1 ? [] : others;
+  const wideOthers = others.length % 2 === 1 ? others.slice(-1) : [];
+  const grid = others.slice(0, others.length - wideOthers.length);
   return (
     <div className="flex flex-col gap-5">
       {featured.map((project) => (
         <WideProjectCard key={project.slug} project={project} label="Featured · my own product" cta="Read the build story" />
-      ))}
-      {wideOthers.map((project) => (
-        <WideProjectCard key={project.slug} project={project} label={group.cardLabel} cta={group.cta} reverse />
       ))}
       {grid.length > 0 ? (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2">
@@ -48,6 +45,9 @@ function ProjectGroupPanel({ group, projects }: ProjectGroupPanelProps) {
           ))}
         </div>
       ) : null}
+      {wideOthers.map((project) => (
+        <WideProjectCard key={project.slug} project={project} label={group.cardLabel} cta={group.cta} reverse />
+      ))}
     </div>
   );
 }

@@ -73,6 +73,67 @@ export const PROJECTS: readonly Project[] = [
     next: ['Team workspaces', 'A Figma import for existing card designs'],
   },
   {
+    slug: 'codetrail',
+    name: 'Codetrail',
+    logo: '/logos/codetrail.png',
+    kinds: ['web'],
+    oneLiner: 'Paste JavaScript, TypeScript or Python and read it as flowcharts, call graphs and type graphs you can tidy by hand.',
+    headline: 'A code editor that draws charts of your code, with its own layout engine and one scene for canvas and SVG.',
+    platform: 'Web app and docs',
+    year: '2026',
+    role: 'Solo: product, design, parsing, layout, frontend',
+    client: 'My own product',
+    stack: ['TypeScript', 'React', 'Tree-sitter', 'CodeMirror', 'Canvas 2D', 'IndexedDB', 'Zod', 'Cloudflare Workers', 'Playwright'],
+    links: [
+      { label: 'Live app', href: 'https://codetrail.ayooluwa.me' },
+      { label: 'Docs', href: 'https://codetrail.ayooluwa.me/docs/' },
+    ],
+    showcase: {
+      frame: 'browser',
+      url: 'codetrail.ayooluwa.me',
+      image: shot('/work/codetrail/call-graph.png', 'Codetrail with a TypeScript file on the left and its call graph on the right'),
+    },
+    sections: [
+      {
+        heading: 'Problem and constraints',
+        paragraphs: [
+          'Reading code means rebuilding its shape in your head: which function calls which, where a function branches, loops and gives up early. A hand-drawn diagram helps in a code review, a design doc or a lesson, but it goes stale the moment the code changes.',
+          'I wanted the chart to come from the code itself. The constraints: pasted code is parsed and never run, the same code always gives the same chart, a half-typed line can’t blank the screen, and moving a box on the chart must never rewrite the code.',
+        ],
+      },
+      {
+        heading: 'What I built',
+        paragraphs: [
+          'A split editor with JavaScript, TypeScript or Python on the left and a chart on the right that redraws as you type. Each function gets a flowchart, with loops, switch and try/catch drawn as nested regions. Each file gets a call graph, with recursion shown as a self-loop, and TypeScript files also get a type graph of interfaces, classes and enums. Pointing at a box highlights its code, and clicking a line selects its box.',
+          'You can drag, rename and recolour boxes; those edits are saved with the diagram and follow their boxes as the code changes. Diagrams save to IndexedDB with a gallery, export to PNG and SVG, and share through a short link backed by a small Cloudflare Worker. There’s a docs page too, whose figures are drawn by Codetrail’s own renderer.',
+        ],
+      },
+    ],
+    decisions: [
+      {
+        decision: 'One shared statement tree for three languages',
+        why: 'Tree-sitter parses JavaScript, TypeScript and Python, and each language maps its syntax into the same statement tree. The flowchart rules are written once, and every chart works the same in all three.',
+        tradeOff: 'All TypeScript goes through the tsx grammar so pasted React parses, which means old-style <T>value casts don’t.',
+      },
+      {
+        decision: 'Chart edits live beside the code, keyed by node ID',
+        why: 'The code stays the source of truth, so the same code and the same edits always give the same chart. A box’s ID is its place in the code, like login/for[1]/if[0], so an edit stays on its box while you keep typing.',
+        tradeOff: 'If a box disappears its edit stops applying and a notice offers to remove it, and it applies again if the code brings the box back.',
+      },
+      {
+        decision: 'One scene, painted twice',
+        why: 'The renderer builds a list of shapes, paths and text once, and two small painters draw it on canvas and as an SVG string, so an export looks like the screen and both run in Node for tests.',
+        tradeOff: 'Text is measured with plain maths on one bundled monospace font, so wide characters such as emoji count as two and boxes come out slightly roomy.',
+      },
+    ],
+    screens: [
+      { caption: 'A flowchart: if, for, switch and try/catch drawn as nested regions', showcase: { frame: 'browser', url: 'codetrail.ayooluwa.me', image: shot('/work/codetrail/flowchart.png', 'Codetrail flowchart of a checkout function with loop, switch and try regions') } },
+      { caption: 'A type graph, with the chart key open', showcase: { frame: 'browser', url: 'codetrail.ayooluwa.me', image: shot('/work/codetrail/type-graph.png', 'Codetrail type graph with the chart key open') } },
+      { caption: 'The docs, with figures drawn by Codetrail’s own renderer', showcase: { frame: 'browser', url: 'codetrail.ayooluwa.me/docs', image: shot('/work/codetrail/docs.png', 'Codetrail docs page showing a call graph example') } },
+    ],
+    next: ['Writing chart edits back into the code', 'Languages beyond JavaScript, TypeScript and Python'],
+  },
+  {
     slug: 'tidyslot',
     name: 'Tidyslot',
     logo: '/logos/tidyslot.png',

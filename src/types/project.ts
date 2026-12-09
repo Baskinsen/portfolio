@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type ProjectSlug = 'cardboard' | 'tidyslot' | 'the-hamper-world' | 'dexterpro-academy' | 'ofast';
+export type ProjectSlug = 'cardboard' | 'codetrail' | 'tidyslot' | 'the-hamper-world' | 'dexterpro-academy' | 'ofast';
 
 export type ProjectKind = 'web' | 'mobile' | 'package';
 
